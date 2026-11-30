@@ -8,10 +8,11 @@ export default defineConfig(({ command }) => ({
 	// vite 8's dev module-runner inlines CJS-only deps as ESM —
 	// markdown-it-task-lists' `module.exports` explodes as "module is not
 	// defined" in dev. The BUILT app bundles it fine (staging unaffected).
+	// The KaTeX plugin is CJS too, so it rides the same dev-only list.
 	environments: {
 		ssr: {
 			resolve: {
-				external: command === 'serve' ? ['markdown-it-task-lists'] : []
+				external: command === 'serve' ? ['markdown-it-task-lists', '@vscode/markdown-it-katex'] : []
 			}
 		}
 	},
@@ -42,7 +43,11 @@ export default defineConfig(({ command }) => ({
 			'markdown-it',
 			'markdown-it-anchor',
 			'markdown-it-container',
-			'markdown-it-task-lists'
+			'markdown-it-task-lists',
+			// katex + its markdown-it plugin are pure JS: bundle them so the
+			// adapter-node runtime never needs them in node_modules.
+			'katex',
+			'@vscode/markdown-it-katex'
 		]
 	},
 	server: {

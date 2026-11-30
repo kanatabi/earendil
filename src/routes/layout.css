@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* KaTeX's typesetting CSS + fonts — the render pipeline emits katex markup. */
+@import 'katex/dist/katex.min.css';
 @import '@fontsource-variable/inter';
 @import '@fontsource/jetbrains-mono';
 @import '@fontsource-variable/fraunces';
@@ -352,6 +354,13 @@
 .prose .table-wrap {
 	overflow-x: auto;
 	overscroll-behavior-x: contain;
+}
+/* Display math ($$...$$): a wide formula's intrinsic width beats the article
+   column — same containment as .table-wrap. */
+.prose .katex-display {
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding: 0.25rem 0;
 }
 .prose table {
 	width: 100%;
